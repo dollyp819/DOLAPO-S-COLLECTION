@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<style>
+    .hero{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url(black\ 1.jpg);
+    background-size: cover;
+}
+.hero-content{
+ position: relative;
+ z-index: 2;
+ animation: fadeInUp 1s ease-out;
+}
+.hero h1{
+    font-size: 3.1rem;
+    margin-bottom: 1rem;
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease-out 0.4s both;
+}
+section{
+    padding: 5rem 0;  
+}
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+.section-title{
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    position: relative;
+
+}
+.section-title::after{
+    content:'';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: var(--primay-color);
+}
+/* about */
+.about{
+    background: var(--bg-light);
+}
+.about-content{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items:center ;
+}
+.about-image{
+    align-items: center;
+    justify-content: center;
+}
+.about-image img{
+    width: 600px;
+    height: 500px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    
+}
+.about-image img:hover{
+    transform: scale(1.05);
+}
+.about-text h3{
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--primay-color);
+}
+.about-text p{
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+.fade-in{
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+.container{
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+
+}
+/* ===========================
+   DEFAULT (Desktop First)
+=========================== */
+.hero h1 {
+    font-size: 3.5rem;
+}
+
+/* About section */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+}
+
+/* ===========================
+   LARGE TABLETS & SMALL LAPTOPS 
+   (max-width: 992px)
+=========================== */
+@media screen and (max-width: 992px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about-image {
+        display: flex;
+        justify-content: center;
+    }
+
+    .section-title {
+        font-size: 2.8rem;
+    }
+}
+
+/* ===========================
+   TABLETS (max-width: 768px)
+=========================== */
+@media screen and (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.7rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid,
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===========================
+   LARGE PHONES (max-width: 576px)
+=========================== */
+@media screen and (max-width: 576px) {
+ 
+
+    .navbar-nav {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .about-image img {
+        max-width: 90%;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    video {
+        width: 100% !important;
+    }
+
+    .vid {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ===========================
+   SMALL PHONES (max-width: 360px)
+=========================== */
+@media screen and (max-width: 360px) {
+  .about-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+    .hero h1 {
+        font-size: 1.8rem;
+        
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+
+</style>
+<body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+        <a class="navbar-brand" href="#">DOLAPO'S COLLECTIONS</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+        <a class="nav-link" href="#">Link</a>
+        </li>
+        <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        Dropdown
+        </a>
+        <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li>
+        <hr class="dropdown-divider">
+        </li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+        </ul>
+        </li>
+        <li class="nav-item">
+        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+        </li>
+        </ul>
+        <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+        <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+        </div>
+        </div>
+        </nav>
+        <section id="home" class="hero">
+        <div class="hero-content">
+        <h1>Quadri omodolapo</h1>
+        <p>CARS | TRUCKS | MOTORCYCLES </p>
+        </div>
+        </section>
+        <section id="about" class="section about">
+        <div class="container">
+        <h2 class="section-title fade-in">MC LAREN</h2>
+        <div class="about-content">
+        <div class="about-image">
+        <img src="black 2.jpg" alt="profile">
+        </div>
+        <div class="about-text">
+        <h3>McLaren: The Speed of Dawn</h3>
+        <p>Born on the track and refined for the road, the McLaren blends race-bred engineering with poetic design. Each model is a careful symphony of lightness and power—carbon fiber bones, a fierce engine, and razor-sharp handling that makes every corner feel like a triumph. For one driver, a single night behind its wheel turned an ordinary commute into a memory of wind, precision, and the quiet confidence of a machine built to chase the horizon.</p>
+        </div>
+        </div>
+
+        </div>
+        <section id="about" class="section about">
+        <div class="container">
+        <h2 class="section-title fade-in">CORVETTE</h2>
+        <div class="about-content">
+        <div class="about-image">
+        <img src="black 4.jpg" alt="profile">
+        </div>
+        <div class="about-text">
+        <h3>Corvette: The Heart of America</h3>
+        <p>With its unmistakable roar and sleek silhouette, the Corvette is more than just a car—it's an American icon. Born from a legacy of innovation and performance, it captures the spirit of freedom and adventure. Every curve tells a story of speed and style, while its powerful engine promises exhilaration at every turn. For one enthusiast, driving a Corvette was not just about getting from point A to B; it was about embracing the thrill of the open road and the pride of owning a piece of automotive history.</p>
+        </div>
+        </div>
+<!-- VEHICLES DISPLAY -->
+<div class="container py-4">
+    <div class="row g-4 justify-content-center">
+
+        <!-- ===================== LAMBORGHINI ===================== -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="black 7.jpg" class="card-img-top">
+                <div class="card-body text-center">
+                    <h5 class="card-title">LAMBOGHINI</h5>
+                    <p>Lamborghini: The Art of Performance</p>
+                    <p>With its aggressive styling and roaring engines,</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalLambo">
+                        INSPECT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LAMBORGHINI MODAL -->
+        <div class="modal fade" id="modalLambo">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">LAMBOGHINI</h1>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <img src="black 7.jpg" class="w-100">
+                    <div class="modal-body">
+                        <p class="text-muted">Italian Supercar Legend</p>
+                        <p class="text-muted">Top Speed: 217 mph | Engine: 6.5L V12 | 0-60 mph: 2.5 seconds</p>
+                        <p class="text-muted">
+                            Lamborghini represents the pinnacle of Italian automotive engineering...
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-primary">DONE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ===================== AMG ===================== -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="AMG 2.webp" class="card-img-top">
+                <div class="card-body text-center">
+                    <h5 class="card-title">AMG</h5>
+                    <p>Mercedes-AMG: German Engineering Excellence</p>
+                    <p>With precision engineering and relentless performance,</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAMG">
+                        INSPECT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AMG MODAL -->
+        <div class="modal fade" id="modalAMG">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">AMG</h1>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <img src="AMG 2.webp" class="w-100">
+                    <div class="modal-body">
+                        <p class="text-muted">Performance and Luxury Redefined</p>
+                        <p class="text-muted">Top Speed: 186 mph | Engine: 4.0L V8 Biturbo | 0-60 mph: 3.5 seconds</p>
+                        <p class="text-muted">
+                            Mercedes-AMG represents the pinnacle of German engineering...
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-primary">DONE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ===================== CORVETTE ===================== -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="black 1.jpg" class="card-img-top">
+                <div class="card-body text-center">
+                    <h5 class="card-title">CORVETTE</h5>
+                    <p>Chevrolet Corvette: American Performance Icon</p>
+                    <p>Legendary speed, iconic design, pure driving thrill.</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCorvette">
+                        INSPECT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CORVETTE MODAL -->
+        <div class="modal fade" id="modalCorvette">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">CORVETTE</h1>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <img src="black 1.jpg" class="w-100">
+                    <div class="modal-body">
+                        <p class="text-muted">American Performance Icon</p>
+                        <p class="text-muted">Top Speed: 194 mph | Engine: 6.2L V8 | 0-60 mph: 2.9 seconds</p>
+                        <p class="text-muted">
+                            The Chevrolet Corvette stands as an American automotive legend...
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-primary">DONE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ===================== BMW ===================== -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="BMW.webp" class="card-img-top">
+                <div class="card-body text-center">
+                    <h5 class="card-title">BMW</h5>
+                    <p>BMW: German Engineering Excellence</p>
+                    <p>Precision performance, luxury innovation, driving perfection.</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalBMW">
+                        INSPECT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BMW MODAL -->
+        <div class="modal fade" id="modalBMW">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">BMW</h1>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <img src="BMW.webp" class="w-100">
+                    <div class="modal-body">
+                        <p class="text-muted">Precision and Luxury Redefined</p>
+                        <p class="text-muted">Top Speed: 190 mph | Engine: 4.4L V8 | 0-60 mph: 3.6 seconds</p>
+                        <p class="text-muted">
+                            BMW represents German engineering excellence...
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-primary">DONE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ===================== CYBERTRUCK ===================== -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="ct.webp" class="card-img-top">
+                <div class="card-body text-center">
+                    <h5 class="card-title">CYBER TRUCK</h5>
+                    <p>Tesla Cybertruck: Electric Revolution</p>
+                    <p>Futuristic design, electric power, revolutionary technology.</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCT">
+                        INSPECT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CYBERTRUCK MODAL -->
+        <div class="modal fade" id="modalCT">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">CYBER TRUCK</h1>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <img src="ct.webp" class="w-100">
+                    <div class="modal-body">
+                        <p class="text-muted">Electric Revolution</p>
+                        <p class="text-muted">Top Speed: 130 mph | Tri-Motor Electric | 0-60 mph: 2.9s</p>
+                        <p class="text-muted">
+                            The Tesla Cybertruck represents the future of automotive innovation...
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-primary">DONE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ===================== CAMARO ===================== -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="WhatsApp Image 2025-11-30 at 10.38.58_3cddd961.jpg" class="card-img-top">
+                <div class="card-body text-center">
+                    <h5 class="card-title">CHEVROLET CAMARO</h5>
+                    <p>American Muscle Legend</p>
+                    <p>Iconic performance, aggressive styling, pure excitement.</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCamaro">
+                        INSPECT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAMARO MODAL -->
+        <div class="modal fade" id="modalCamaro">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">CHEVROLET CAMARO</h1>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <img src="WhatsApp Image 2025-11-30 at 10.38.58_3cddd961.jpg" class="w-100">
+                    <div class="modal-body">
+                        <p class="text-muted">Top Speed: 213 mph | Engine: 6.2L V8 | 0-60 mph: 3.9s</p>
+                        <p class="text-muted">
+                            The Chevrolet Camaro is an American muscle legend...
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-primary">DONE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ===================== G-WAGON ===================== -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="gwagon.webp" class="card-img-top">
+                <div class="card-body text-center">
+                    <h5 class="card-title">AMG G-WAGON</h5>
+                    <p>Luxury SUV Excellence</p>
+                    <p>Off-road capability, power, iconic design.</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalGW">
+                        INSPECT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- G-WAGON MODAL -->
+        <div class="modal fade" id="modalGW">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">AMG G-WAGON</h1>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <img src="gwagon.webp" class="w-100">
+                    <div class="modal-body">
+                        <p class="text-muted">Top Speed: 130 mph | Engine: 4.0L V8 Biturbo | 0-60 mph: 3.5s</p>
+                        <p class="text-muted">
+                            The Mercedes-AMG G-Wagon is an iconic luxury SUV...
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-primary">DONE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="vid" style="display: flex; gap: 20px; justify-content: center; margin-bottom: 50px;">
+<video width="400" controls>
+    <source src="mc vid.mp4" type="video/mp4" >
+    
+</video>
+<video width="400" controls>
+    <source src="gvid.mp4" type="video/mp4">
+
+</video>
+<video width="400" controls>
+    <source src="camaro.mp4" type="video/mp4">
+
+</video>
+</div>
+
+<footer style=" color:rgb(8, 8, 8); padding:40px 0;">
+    <div style="max-width:1200px; margin:auto; display:flex; justify-content:space-between; flex-wrap:wrap;">
+
+        <div style="flex:1; min-width:200px; margin:20px;">
+            <h3>About Us</h3>
+            <p>we deal in all type of supercars 
+                including the one of a kind cars
+            </p>
+        </div>
+
+        <div style="flex:1; min-width:200px; margin:20px;">
+            <h3>Quick Links</h3>
+            <ul style="list-style:none; padding:0;">
+                <li><a href="#" style="color:rgb(17, 16, 16);">Home</a></li>
+                <li><a href="#" style="color:rgb(15, 13, 13);">Services</a></li>
+                <li><a href="#" style="color:rgb(8, 7, 7);">Contact</a></li>
+            </ul>
+        </div>
+
+        <div style="flex:1; min-width:200px; margin:20px;">
+            <h3>Contact</h3>
+            <p>Email: omodolapo510@gmail.com.com</p>
+            <p>Phone: +234 8120499510</p>
+        </div>
+    </div>
+
+    <p style="text-align:center; margin-top:20px;">&copy; 2025 DOLAPO'S AUTOS</p>
+</footer>
+
+</body>
+
+</html>
